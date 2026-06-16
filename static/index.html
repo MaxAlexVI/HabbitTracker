@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Daily rhythm</p>
+          <h1>Habit Tracker</h1>
+        </div>
+        <div class="date-control">
+          <button class="icon-button" id="prevDay" aria-label="Предыдущий день" title="Предыдущий день">‹</button>
+          <input type="date" id="datePicker">
+          <button class="icon-button" id="nextDay" aria-label="Следующий день" title="Следующий день">›</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Сводка">
+        <article>
+          <span>Сегодня</span>
+          <strong id="todayScore">0/0</strong>
+        </article>
+        <article>
+          <span>Фокус</span>
+          <strong id="focusScore">0%</strong>
+        </article>
+        <article>
+          <span>Серия</span>
+          <strong id="streakScore">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel">
+          <form id="habitForm" class="habit-form">
+            <h2>Новая привычка</h2>
+            <label>
+              Название
+              <input id="habitName" name="name" maxlength="60" required placeholder="Вода, чтение, спорт">
+            </label>
+            <label>
+              Категория
+              <input id="habitCategory" name="category" maxlength="32" placeholder="Здоровье">
+            </label>
+            <label>
+              Цель в неделю
+              <input id="weeklyGoal" name="weekly_goal" type="number" min="1" max="7" value="7">
+            </label>
+            <label>
+              Цвет
+              <input id="habitColor" name="color" type="color" value="#2f7df6">
+            </label>
+            <label>
+              Заметка
+              <textarea id="habitDescription" name="description" rows="3" maxlength="160"></textarea>
+            </label>
+            <button class="primary-button" type="submit">Добавить</button>
+          </form>
+        </aside>
+
+        <section class="habit-area">
+          <div class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Фильтр">
+              <button class="active" data-filter="all" type="button">Все</button>
+              <button data-filter="open" type="button">Открытые</button>
+              <button data-filter="done" type="button">Готовые</button>
+            </div>
+            <input class="search" id="searchInput" placeholder="Поиск">
+          </div>
+
+          <div class="attention" id="attentionBox" hidden></div>
+          <div class="habit-list" id="habitList"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <strong>Пока пусто</strong>
+            <span>Добавьте первую привычку слева.</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="confirm-dialog" id="confirmDialog">
+      <form method="dialog" class="confirm-box">
+        <h2>&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100; &#1087;&#1088;&#1080;&#1074;&#1099;&#1095;&#1082;&#1091;?</h2>
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <button class="secondary-button" id="cancelDelete" value="cancel" type="button">&#1054;&#1089;&#1090;&#1072;&#1074;&#1080;&#1090;&#1100;</button>
+          <button class="danger-button" id="confirmDelete" value="confirm" type="button">&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100;</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="habitTemplate">
+      <article class="habit-card">
+        <div class="habit-main">
+          <button class="check-button" type="button" aria-label="Отметить привычку"></button>
+          <div class="habit-copy">
+            <div class="habit-title-row">
+              <h3></h3>
+              <span class="category"></span>
+            </div>
+            <p class="description"></p>
+            <div class="stats">
+              <span class="streak"></span>
+              <span class="weekly"></span>
+              <span class="rate"></span>
+            </div>
+          </div>
+          <button class="icon-button delete-button" type="button" aria-label="&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100;" title="&#1059;&#1076;&#1072;&#1083;&#1080;&#1090;&#1100;">&times;</button>
+        </div>
+        <div class="heatmap" aria-hidden="true"></div>
+        <form class="checkin-form">
+          <select name="mood" aria-label="Настроение">
+            <option value="">Настрой</option>
+            <option value="easy">Легко</option>
+            <option value="steady">Ровно</option>
+            <option value="hard">Сложно</option>
+          </select>
+          <input name="note" maxlength="90" placeholder="Короткая заметка">
+          <button type="submit">Сохранить</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
